@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
-import '../models/meal.dart';
+import '../models/Meal.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MealDetailScreen extends StatefulWidget {

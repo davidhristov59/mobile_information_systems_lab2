@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
-import '../models/meal.dart';
+import 'package:provider/provider.dart';
+import '../models/Meal.dart';
+import '../services/favourites_service.dart';
 import '../widgets/meal_card.dart';
+import 'favourites_screen.dart';
 import 'meal_detail_screen.dart';
 
 class MealsScreen extends StatefulWidget {
@@ -45,7 +48,53 @@ class _MealsScreenState extends State<MealsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.category)),
+      appBar: AppBar(
+        title: const Text("Рецепти"),
+        centerTitle: true,
+        actions: [
+          Consumer<FavouriteService>(
+            builder: (context, favService, child) {
+              final count = favService.favourites.length;
+              return Stack(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.favorite),
+                    tooltip: 'Омилени',
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const FavouritesScreen()),
+                      );
+                    },
+                  ),
+                  if (count > 0)
+                    Positioned(
+                      right: 8,
+                      top: 8,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: const BoxDecoration(
+                          color: Colors.red,
+                          shape: BoxShape.circle,
+                        ),
+                        constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                        child: Text(
+                          '$count',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
