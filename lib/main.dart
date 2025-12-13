@@ -23,6 +23,18 @@ void main() async {
 
   await NotificationService.initialize();
 
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    print('Foreground message: ${message.notification?.title}');
+
+    if (message.notification != null) {
+      NotificationService.showNotification(
+        id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        title: message.notification!.title ?? 'New Message',
+        body: message.notification!.body ?? '',
+      );
+    }
+  });
+
   NotificationService.scheduleDailyRecipeNotification(hour: 10, minutes: 0);
 
   try {

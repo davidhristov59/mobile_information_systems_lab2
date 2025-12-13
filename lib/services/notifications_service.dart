@@ -46,6 +46,25 @@ class NotificationService {
     );
   }
 
+  static Future<void> showNotification({
+    required int id,
+    required String title,
+    required String body,
+  }) async {
+    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+      'default_channel',
+      'Default Notifications',
+      channelDescription: 'Firebase Cloud Messages',
+      importance: Importance.high,
+      priority: Priority.high,
+    );
+
+    const NotificationDetails details = NotificationDetails(android: androidDetails);
+
+    await _localNotifications.show(id, title, body, details);
+  }
+
+
   // Helper method to calculate next notification time
   static tz.TZDateTime _nextInstanceOfTime(int hour, int minutes) {
     final now = tz.TZDateTime.now(tz.local);
