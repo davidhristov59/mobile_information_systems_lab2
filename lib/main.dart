@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_information_systems_lab2/screens/favourites_screen.dart';
 import 'package:mobile_information_systems_lab2/screens/meal_detail_screen.dart';
 import 'package:mobile_information_systems_lab2/services/favourites_service.dart';
+import 'package:mobile_information_systems_lab2/services/notifications_service.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'screens/categories_screen.dart';
@@ -16,17 +17,13 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(
-    ChangeNotifierProvider(create: (_) => FavouriteService(), child: MealApp()),
-  );
-
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-  // await NotificationService.initialize();
-  //
-  // NotificationService.scheduleDailyRecipeNotification(hour: 10, minutes: 0);
+  await NotificationService.initialize();
+
+  NotificationService.scheduleDailyRecipeNotification(hour: 10, minutes: 0);
 
   try {
     String? token = await FirebaseMessaging.instance.getToken();
@@ -38,6 +35,10 @@ void main() async {
   FirebaseMessaging.instance.onTokenRefresh.listen((token) {
     print("New FCM Token: $token");
   });
+
+  runApp(
+    ChangeNotifierProvider(create: (_) => FavouriteService(), child: MealApp()),
+  );
 }
 
 class MealApp extends StatelessWidget {
